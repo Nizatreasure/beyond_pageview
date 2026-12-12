@@ -10,6 +10,7 @@ import '../../features/investment/portfolio_selection/data/fake_portfolio_reposi
 import '../../features/investment/portfolio_selection/portfolio_selection_screen.dart';
 import '../../features/investment/risk_assessment/cubit/risk_assessment_cubit.dart';
 import '../../features/investment/risk_assessment/risk_assessment_screen.dart';
+import 'flow_transitions.dart';
 
 GoRouter createAppRouter() {
   return GoRouter(
@@ -42,9 +43,9 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: InvestmentStep.riskAssessment.path,
                 name: InvestmentStep.riskAssessment.name,
-                pageBuilder: (context, state) => NoTransitionPage<void>(
-                  key: state.pageKey,
-                  name: InvestmentStep.riskAssessment.name,
+                pageBuilder: (context, state) => flowPage(
+                  context,
+                  state,
                   child: BlocProvider(
                     create: (_) => RiskAssessmentCubit(),
                     child: const RiskAssessmentScreen(),
@@ -54,9 +55,9 @@ GoRouter createAppRouter() {
               GoRoute(
                 path: InvestmentStep.portfolioSelection.path,
                 name: InvestmentStep.portfolioSelection.name,
-                pageBuilder: (context, state) => NoTransitionPage<void>(
-                  key: state.pageKey,
-                  name: InvestmentStep.portfolioSelection.name,
+                pageBuilder: (context, state) => flowPage(
+                  context,
+                  state,
                   child: BlocProvider(
                     create: (context) {
                       final journey = context.read<InvestmentJourneyCubit>();
