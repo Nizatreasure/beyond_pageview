@@ -125,8 +125,9 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
                   top: false,
                   minimum: const EdgeInsets.all(16),
                   child: FilledButton(
-                    onPressed: () =>
-                        state.isComplete ? _continue(context) : null,
+                    onPressed: state.isComplete
+                        ? () => _continue(context)
+                        : null,
                     child: Text(l10n.continueLabel),
                   ),
                 ),
