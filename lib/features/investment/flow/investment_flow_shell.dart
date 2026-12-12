@@ -6,24 +6,13 @@ import 'investment_step.dart';
 
 class InvestmentFlowShell extends StatelessWidget {
   const InvestmentFlowShell({
-    required this.navigatorKey,
     required this.step,
     required this.child,
     super.key,
   });
 
-  final GlobalKey<NavigatorState> navigatorKey;
   final InvestmentStep step;
   final Widget child;
-
-  void _goBack(BuildContext context) {
-    final navigator = navigatorKey.currentState;
-    if (navigator != null && navigator.canPop()) {
-      navigator.pop();
-    } else {
-      context.goNamed('home');
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +26,7 @@ class InvestmentFlowShell extends StatelessWidget {
     // Progress follows the top named route, not the shell's URI or a counter.
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => _goBack(context)),
+        leading: BackButton(onPressed: () => context.pop()),
         title: Text(l10n.createPortfolio),
         actions: [
           IconButton(

@@ -1,5 +1,6 @@
+import '../../flow/models/risk_answers.dart';
+import '../../flow/models/risk_assessment.dart';
 import '../../flow/models/risk_profile.dart';
-import '../risk_scoring.dart';
 
 class RiskAssessmentState {
   const RiskAssessmentState({
@@ -22,11 +23,14 @@ class RiskAssessmentState {
       fallReaction != null &&
       (!requiresFundsAnswer || needsAccessToFunds != null);
 
-  RiskProfile? get profile => isComplete
-      ? scoreRisk(
+  RiskProfile? get profile => assessment?.profile;
+
+  RiskAssessment? get assessment => isComplete
+      ? RiskAssessment(
           timeHorizon: timeHorizon!,
           fluctuationComfort: fluctuationComfort!,
           fallReaction: fallReaction!,
+          needsAccessToFunds: needsAccessToFunds,
         )
       : null;
 

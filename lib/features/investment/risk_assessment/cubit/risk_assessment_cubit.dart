@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../risk_scoring.dart';
+import '../../flow/models/risk_answers.dart';
 import 'risk_assessment_state.dart';
 
 class RiskAssessmentCubit extends Cubit<RiskAssessmentState> {

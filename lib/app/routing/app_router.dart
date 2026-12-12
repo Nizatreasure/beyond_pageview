@@ -1,18 +1,20 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/home_screen.dart';
+import '../../features/investment/flow/cubit/investment_journey_cubit.dart';
 import '../../features/investment/flow/investment_flow_shell.dart';
 import '../../features/investment/flow/investment_step.dart';
+import '../../features/investment/portfolio_selection/cubit/portfolio_selection_cubit.dart';
+import '../../features/investment/portfolio_selection/data/fake_portfolio_repository.dart';
+import '../../features/investment/portfolio_selection/portfolio_selection_screen.dart';
 import '../../features/investment/risk_assessment/cubit/risk_assessment_cubit.dart';
 import '../../features/investment/risk_assessment/risk_assessment_screen.dart';
 
 GoRouter createAppRouter() {
-  final shellNavigatorKey = GlobalKey<NavigatorState>();
-
   return GoRouter(
     initialLocation: '/',
+    overridePlatformDefaultLocation: true,
     routes: [
       GoRoute(
         path: '/',
@@ -21,14 +23,19 @@ GoRouter createAppRouter() {
         routes: [
           // Nesting beneath Home keeps Home on the root stack during the journey.
           ShellRoute(
-            navigatorKey: shellNavigatorKey,
+            // Both providers live until the user leaves the shell.
             pageBuilder: (context, state, child) => NoTransitionPage<void>(
               key: state.pageKey,
               name: 'investmentFlow',
-              child: InvestmentFlowShell(
-                navigatorKey: shellNavigatorKey,
-                step: InvestmentStep.fromRouteName(state.topRoute?.name),
-                child: child,
+              child: RepositoryProvider(
+                create: (_) => FakePortfolioRepository(),
+                child: BlocProvider(
+                  create: (_) => InvestmentJourneyCubit(),
+                  child: InvestmentFlowShell(
+                    step: InvestmentStep.fromRouteName(state.topRoute?.name),
+                    child: child,
+                  ),
+                ),
               ),
             ),
             routes: [
@@ -41,6 +48,24 @@ GoRouter createAppRouter() {
                   child: BlocProvider(
                     create: (_) => RiskAssessmentCubit(),
                     child: const RiskAssessmentScreen(),
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: InvestmentStep.portfolioSelection.path,
+                name: InvestmentStep.portfolioSelection.name,
+                pageBuilder: (context, state) => NoTransitionPage<void>(
+                  key: state.pageKey,
+                  name: InvestmentStep.portfolioSelection.name,
+                  child: BlocProvider(
+                    create: (context) {
+                      final journey = context.read<InvestmentJourneyCubit>();
+                      return PortfolioSelectionCubit(
+                        repository: context.read<FakePortfolioRepository>(),
+                        profile: journey.state.assessment!.profile,
+                      )..load();
+                    },
+                    child: const PortfolioSelectionScreen(),
                   ),
                 ),
               ),

@@ -132,5 +132,80 @@
         "type": "String"
       }
     }
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Next step button."
+  },
+  "portfolioSelectionTitle": "Choose a portfolio",
+  "@portfolioSelectionTitle": {
+    "description": "Portfolio heading."
+  },
+  "portfolioSelectionDescription": "These choices match your risk profile.",
+  "@portfolioSelectionDescription": {
+    "description": "Portfolio introduction."
+  },
+  "loadingPortfolios": "Loading portfolios…",
+  "@loadingPortfolios": {
+    "description": "Loading message."
+  },
+  "portfolioLoadFailed": "Could not load portfolios.",
+  "@portfolioLoadFailed": {
+    "description": "Load error."
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button."
+  },
+  "noPortfolios": "No portfolios match your profile.",
+  "@noPortfolios": {
+    "description": "Empty list message."
+  },
+  "steadyPortfolio": "Steady",
+  "@steadyPortfolio": {
+    "description": "Sample portfolio name."
+  },
+  "steadyPlusPortfolio": "Steady Plus",
+  "@steadyPlusPortfolio": {
+    "description": "Sample portfolio name."
+  },
+  "balancedGrowthPortfolio": "Balanced Growth",
+  "@balancedGrowthPortfolio": {
+    "description": "Sample portfolio name."
+  },
+  "growthPortfolio": "Growth",
+  "@growthPortfolio": {
+    "description": "Sample portfolio name."
+  },
+  "steadyDescription": "Mostly bonds, with some shares and cash.",
+  "@steadyDescription": {
+    "description": "Sample portfolio details."
+  },
+  "steadyPlusDescription": "A mix with more bonds than shares.",
+  "@steadyPlusDescription": {
+    "description": "Sample portfolio details."
+  },
+  "balancedGrowthDescription": "More shares, with some bonds and cash.",
+  "@balancedGrowthDescription": {
+    "description": "Sample portfolio details."
+  },
+  "growthDescription": "Mostly shares, with fewer bonds.",
+  "@growthDescription": {
+    "description": "Sample portfolio details."
+  },
+  "sampleAssetMix": "Sample mix: {shares}% shares, {bonds}% bonds, {cash}% cash.",
+  "@sampleAssetMix": {
+    "description": "Sample percentages.",
+    "placeholders": {
+      "shares": {
+        "type": "int"
+      },
+      "bonds": {
+        "type": "int"
+      },
+      "cash": {
+        "type": "int"
+      }
+    }
   }
 }
