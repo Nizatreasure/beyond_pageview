@@ -1,5 +1,5 @@
 name: beyond_pageview
-description: "A new Flutter project."
+description: "An example of multi-step journeys with GoRouter and horizontal transitions."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
+  go_router: ^18.2.0
 
 dev_dependencies:
   flutter_test:

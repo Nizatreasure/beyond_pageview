@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+
+import 'app_theme.dart';
+import 'routing/app_router.dart';
+
+class BeyondPageViewApp extends StatefulWidget {
+  const BeyondPageViewApp({super.key});
+
+  @override
+  State<BeyondPageViewApp> createState() => _BeyondPageViewAppState();
+}
+
+class _BeyondPageViewAppState extends State<BeyondPageViewApp> {
+  // Keep navigation history across rebuilds; the app owns the router's lifetime.
+  late final _router = createAppRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'Portfolio builder',
+      theme: buildAppTheme(),
+      routerConfig: _router,
+    );
+  }
+}
