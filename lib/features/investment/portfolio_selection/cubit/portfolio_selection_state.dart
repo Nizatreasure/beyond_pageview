@@ -6,10 +6,10 @@ class PortfolioSelectionState {
   PortfolioSelectionState({
     this.status = PortfolioLoadStatus.initial,
     List<Portfolio> portfolios = const [],
-    this.selectedId,
+    this.selected,
   }) : portfolios = List.unmodifiable(portfolios);
 
   final PortfolioLoadStatus status;
   final List<Portfolio> portfolios;
-  final PortfolioId? selectedId;
+  final Portfolio? selected;
 }

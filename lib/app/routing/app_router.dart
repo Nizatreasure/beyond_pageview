@@ -5,6 +5,8 @@ import '../../features/home/home_screen.dart';
 import '../../features/investment/flow/cubit/investment_journey_cubit.dart';
 import '../../features/investment/flow/investment_flow_shell.dart';
 import '../../features/investment/flow/investment_step.dart';
+import '../../features/investment/investment_allocation/cubit/investment_allocation_cubit.dart';
+import '../../features/investment/investment_allocation/investment_allocation_screen.dart';
 import '../../features/investment/portfolio_selection/cubit/portfolio_selection_cubit.dart';
 import '../../features/investment/portfolio_selection/data/fake_portfolio_repository.dart';
 import '../../features/investment/portfolio_selection/portfolio_selection_screen.dart';
@@ -64,9 +66,28 @@ GoRouter createAppRouter() {
                       return PortfolioSelectionCubit(
                         repository: context.read<FakePortfolioRepository>(),
                         profile: journey.state.assessment!.profile,
+                        initialChoice: journey.state.portfolio?.id,
                       )..load();
                     },
                     child: const PortfolioSelectionScreen(),
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: InvestmentStep.allocation.path,
+                name: InvestmentStep.allocation.name,
+                pageBuilder: (context, state) => flowPage(
+                  context,
+                  state,
+                  child: BlocProvider(
+                    create: (context) => InvestmentAllocationCubit(
+                      context
+                          .read<InvestmentJourneyCubit>()
+                          .state
+                          .portfolio!
+                          .sampleMix,
+                    ),
+                    child: const InvestmentAllocationScreen(),
                   ),
                 ),
               ),

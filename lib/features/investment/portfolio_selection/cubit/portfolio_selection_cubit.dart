@@ -6,11 +6,15 @@ import '../data/fake_portfolio_repository.dart';
 import 'portfolio_selection_state.dart';
 
 class PortfolioSelectionCubit extends Cubit<PortfolioSelectionState> {
-  PortfolioSelectionCubit({required this.repository, required this.profile})
-    : super(PortfolioSelectionState());
+  PortfolioSelectionCubit({
+    required this.repository,
+    required this.profile,
+    this.initialChoice,
+  }) : super(PortfolioSelectionState());
 
   final FakePortfolioRepository repository;
   final RiskProfile profile;
+  final PortfolioId? initialChoice;
 
   Future<void> load() async {
     if (isClosed || state.status == PortfolioLoadStatus.loading) return;
@@ -23,6 +27,9 @@ class PortfolioSelectionCubit extends Cubit<PortfolioSelectionState> {
         PortfolioSelectionState(
           status: PortfolioLoadStatus.ready,
           portfolios: eligible,
+          selected: eligible
+              .where((item) => item.id == initialChoice)
+              .firstOrNull,
         ),
       );
     } on PortfolioLoadException {
@@ -32,13 +39,13 @@ class PortfolioSelectionCubit extends Cubit<PortfolioSelectionState> {
     }
   }
 
-  void select(PortfolioId id) {
-    if (!state.portfolios.any((item) => item.id == id)) return;
+  void select(Portfolio portfolio) {
+    if (!state.portfolios.contains(portfolio)) return;
     emit(
       PortfolioSelectionState(
         status: PortfolioLoadStatus.ready,
         portfolios: state.portfolios,
-        selectedId: id,
+        selected: portfolio,
       ),
     );
   }
