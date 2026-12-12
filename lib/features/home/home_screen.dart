@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../investment/flow/investment_step.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -27,9 +29,9 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(l10n.simulationDisclaimer),
                 const SizedBox(height: 24),
-                // Enabled when the investment shell and its routes are added.
                 FilledButton(
-                  onPressed: null,
+                  onPressed: () =>
+                      context.goNamed(InvestmentStep.riskAssessment.name),
                   child: Text(l10n.startInvestmentJourney),
                 ),
               ],

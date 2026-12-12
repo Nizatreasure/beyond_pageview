@@ -19,5 +19,118 @@
   "startInvestmentJourney": "Start investment journey",
   "@startInvestmentJourney": {
     "description": "Start button label."
+  },
+  "createPortfolio": "Create portfolio",
+  "@createPortfolio": {
+    "description": "Journey app bar title."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Close button tooltip."
+  },
+  "stepProgress": "Step {step} of {total}",
+  "@stepProgress": {
+    "description": "Journey progress.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "riskAssessmentTitle": "Your risk profile",
+  "@riskAssessmentTitle": {
+    "description": "Risk step heading."
+  },
+  "riskAssessmentDescription": "Answer a few questions about risk.",
+  "@riskAssessmentDescription": {
+    "description": "Risk step introduction."
+  },
+  "timeHorizonQuestion": "When might you need this money?",
+  "@timeHorizonQuestion": {
+    "description": "Time question."
+  },
+  "underThreeYears": "In less than 3 years",
+  "@underThreeYears": {
+    "description": "Short time choice."
+  },
+  "threeToFiveYears": "In 3 to 5 years",
+  "@threeToFiveYears": {
+    "description": "Medium time choice."
+  },
+  "overFiveYears": "After 5 years",
+  "@overFiveYears": {
+    "description": "Long time choice."
+  },
+  "fundsAccessQuestion": "Will you need access to this money?",
+  "@fundsAccessQuestion": {
+    "description": "Access question."
+  },
+  "yesLabel": "Yes",
+  "@yesLabel": {
+    "description": "Yes choice."
+  },
+  "noLabel": "No",
+  "@noLabel": {
+    "description": "No choice."
+  },
+  "fluctuationQuestion": "How do you feel about changes in value?",
+  "@fluctuationQuestion": {
+    "description": "Value changes question."
+  },
+  "smallChanges": "I want small changes",
+  "@smallChanges": {
+    "description": "Low risk choice."
+  },
+  "someChanges": "I can accept some changes",
+  "@someChanges": {
+    "description": "Medium risk choice."
+  },
+  "largeChanges": "I can accept large changes",
+  "@largeChanges": {
+    "description": "High risk choice."
+  },
+  "fallReactionQuestion": "What would you do if its value fell?",
+  "@fallReactionQuestion": {
+    "description": "Fall in value question."
+  },
+  "sellInvestments": "Sell to avoid more losses",
+  "@sellInvestments": {
+    "description": "Sell choice."
+  },
+  "waitBeforeDeciding": "Wait before deciding",
+  "@waitBeforeDeciding": {
+    "description": "Wait choice."
+  },
+  "investMore": "Invest more",
+  "@investMore": {
+    "description": "Buy choice."
+  },
+  "answerAllQuestions": "Answer every question to see your profile.",
+  "@answerAllQuestions": {
+    "description": "Incomplete answers prompt."
+  },
+  "cautiousProfile": "Cautious",
+  "@cautiousProfile": {
+    "description": "Low risk profile."
+  },
+  "balancedProfile": "Balanced",
+  "@balancedProfile": {
+    "description": "Medium risk profile."
+  },
+  "adventurousProfile": "Adventurous",
+  "@adventurousProfile": {
+    "description": "High risk profile."
+  },
+  "exampleProfile": "Example profile: {profile}",
+  "@exampleProfile": {
+    "description": "Profile result.",
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
   }
 }
