@@ -1,3 +1,5 @@
+import '../flow/investment_labels.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -136,13 +138,6 @@ class _ContinueButton extends StatelessWidget {
 }
 
 extension on PortfolioId {
-  String title(AppLocalizations l10n) => switch (this) {
-    PortfolioId.steady => l10n.steadyPortfolio,
-    PortfolioId.steadyPlus => l10n.steadyPlusPortfolio,
-    PortfolioId.balancedGrowth => l10n.balancedGrowthPortfolio,
-    PortfolioId.growth => l10n.growthPortfolio,
-  };
-
   String description(AppLocalizations l10n) => switch (this) {
     PortfolioId.steady => l10n.steadyDescription,
     PortfolioId.steadyPlus => l10n.steadyPlusDescription,

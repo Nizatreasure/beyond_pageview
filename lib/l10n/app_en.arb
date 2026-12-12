@@ -260,5 +260,36 @@
         "type": "String"
       }
     }
+  },
+  "reviewTitle": "Review your choices",
+  "@reviewTitle": {
+    "description": "Review heading."
+  },
+  "reviewPortfolio": "Portfolio",
+  "@reviewPortfolio": {
+    "description": "Portfolio label."
+  },
+  "reviewAmount": "Investment amount",
+  "@reviewAmount": {
+    "description": "Amount label."
+  },
+  "reviewSplit": "{asset} ({percent}%): {amount}",
+  "@reviewSplit": {
+    "description": "Asset breakdown.",
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDeclaration": "I understand this is an example. No money will be invested.",
+  "@reviewDeclaration": {
+    "description": "Example declaration."
   }
 }

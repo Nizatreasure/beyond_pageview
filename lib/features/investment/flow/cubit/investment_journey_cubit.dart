@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../models/investment_configuration.dart';
 import '../models/portfolio.dart';
 import '../models/risk_assessment.dart';
 import 'investment_journey_state.dart';
@@ -10,12 +11,12 @@ class InvestmentJourneyCubit extends Cubit<InvestmentJourneyState> {
   bool commitAssessment(RiskAssessment assessment) {
     if (!assessment.isValid) return false;
     final portfolio = state.portfolio;
+    final compatible = portfolio?.supports(assessment.profile) ?? false;
     emit(
       InvestmentJourneyState(
         assessment: assessment,
-        portfolio: portfolio != null && portfolio.supports(assessment.profile)
-            ? portfolio
-            : null,
+        portfolio: compatible ? portfolio : null,
+        configuration: compatible ? state.configuration : null,
       ),
     );
     return true;
@@ -26,7 +27,27 @@ class InvestmentJourneyCubit extends Cubit<InvestmentJourneyState> {
     if (assessment == null || !portfolio.supports(assessment.profile)) {
       return false;
     }
-    emit(InvestmentJourneyState(assessment: assessment, portfolio: portfolio));
+    emit(
+      InvestmentJourneyState(
+        assessment: assessment,
+        portfolio: portfolio,
+        configuration: state.portfolio?.id == portfolio.id
+            ? state.configuration
+            : null,
+      ),
+    );
+    return true;
+  }
+
+  bool commitAllocation(InvestmentConfiguration configuration) {
+    if (state.portfolio == null) return false;
+    emit(
+      InvestmentJourneyState(
+        assessment: state.assessment,
+        portfolio: state.portfolio,
+        configuration: configuration,
+      ),
+    );
     return true;
   }
 }

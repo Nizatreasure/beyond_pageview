@@ -4,9 +4,12 @@ import '../../flow/models/portfolio.dart';
 import 'investment_allocation_state.dart';
 
 class InvestmentAllocationCubit extends Cubit<InvestmentAllocationState> {
-  InvestmentAllocationCubit(AssetMix mix)
+  InvestmentAllocationCubit(AssetMix mix, {int? amountPence})
     : super(
         InvestmentAllocationState(
+          amount: amountPence == null
+              ? ''
+              : (amountPence / 100).toStringAsFixed(2),
           shares: mix.shares.toString(),
           bonds: mix.bonds.toString(),
           cash: mix.cash.toString(),

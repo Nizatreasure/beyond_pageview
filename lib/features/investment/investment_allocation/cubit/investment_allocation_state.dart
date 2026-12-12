@@ -1,4 +1,6 @@
 import '../../flow/models/portfolio.dart';
+import '../../flow/models/investment_configuration.dart';
+
 import '../allocation_calculator.dart';
 
 class InvestmentAllocationState {
@@ -30,10 +32,10 @@ class InvestmentAllocationState {
     return s + b + c;
   }
 
-  AllocationPence? get allocation {
+  InvestmentConfiguration? get configuration {
     final pence = amountPence;
     if (pence == null || total != 100) return null;
-    return calculateAllocation(
+    return InvestmentConfiguration.tryCreate(
       pence,
       AssetMix(
         shares: int.parse(shares),

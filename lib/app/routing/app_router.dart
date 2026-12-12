@@ -12,6 +12,8 @@ import '../../features/investment/portfolio_selection/data/fake_portfolio_reposi
 import '../../features/investment/portfolio_selection/portfolio_selection_screen.dart';
 import '../../features/investment/risk_assessment/cubit/risk_assessment_cubit.dart';
 import '../../features/investment/risk_assessment/risk_assessment_screen.dart';
+import '../../features/investment/review/cubit/investment_review_cubit.dart';
+import '../../features/investment/review/investment_review_screen.dart';
 import 'flow_transitions.dart';
 
 GoRouter createAppRouter() {
@@ -80,14 +82,29 @@ GoRouter createAppRouter() {
                   context,
                   state,
                   child: BlocProvider(
-                    create: (context) => InvestmentAllocationCubit(
-                      context
+                    create: (context) {
+                      final journey = context
                           .read<InvestmentJourneyCubit>()
-                          .state
-                          .portfolio!
-                          .sampleMix,
-                    ),
+                          .state;
+                      final saved = journey.configuration;
+                      return InvestmentAllocationCubit(
+                        saved?.mix ?? journey.portfolio!.sampleMix,
+                        amountPence: saved?.amountPence,
+                      );
+                    },
                     child: const InvestmentAllocationScreen(),
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: InvestmentStep.review.path,
+                name: InvestmentStep.review.name,
+                pageBuilder: (context, state) => flowPage(
+                  context,
+                  state,
+                  child: BlocProvider(
+                    create: (_) => InvestmentReviewCubit(),
+                    child: const InvestmentReviewScreen(),
                   ),
                 ),
               ),

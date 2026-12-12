@@ -6,7 +6,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_step.dart';
 import '../flow/models/risk_answers.dart';
-import '../flow/models/risk_profile.dart';
+import '../flow/investment_labels.dart';
 import 'cubit/risk_assessment_cubit.dart';
 import 'cubit/risk_assessment_state.dart';
 
@@ -25,12 +25,7 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
 
     return BlocBuilder<RiskAssessmentCubit, RiskAssessmentState>(
       builder: (context, state) {
-        final profileName = switch (state.profile) {
-          RiskProfile.cautious => l10n.cautiousProfile,
-          RiskProfile.balanced => l10n.balancedProfile,
-          RiskProfile.adventurous => l10n.adventurousProfile,
-          null => null,
-        };
+        final profileName = state.profile?.title(l10n);
 
         return Align(
           alignment: Alignment.topCenter,
