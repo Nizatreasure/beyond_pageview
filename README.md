@@ -1,3 +1,7 @@
 # beyond_pageview
 
-A new Flutter project.
+A Flutter example of a multi-step investment journey using GoRouter. All data
+is fictional and no money will be invested.
+
+
+

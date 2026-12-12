@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appTitle": "Investment journey",
+  "@appTitle": {
+    "description": "App and Home title."
+  },
+  "homeHeading": "Plan your investment",
+  "@homeHeading": {
+    "description": "Home heading."
+  },
+  "homeIntroduction": "Explore your risk profile, choose a portfolio and plan your investment.",
+  "@homeIntroduction": {
+    "description": "Journey introduction."
+  },
+  "simulationDisclaimer": "Fictional example. No money will be invested. Not financial advice.",
+  "@simulationDisclaimer": {
+    "description": "Simulation disclaimer."
+  },
+  "startInvestmentJourney": "Start investment journey",
+  "@startInvestmentJourney": {
+    "description": "Start button label."
+  }
+}

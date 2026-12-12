@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import 'app_theme.dart';
 import 'routing/app_router.dart';
 
@@ -23,7 +24,9 @@ class _BeyondPageViewAppState extends State<BeyondPageViewApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Portfolio builder',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: const [Locale('en', 'GB')],
       theme: buildAppTheme(),
       routerConfig: _router,
     );
