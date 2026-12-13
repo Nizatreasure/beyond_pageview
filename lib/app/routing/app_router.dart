@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'app_route.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/investment/flow/cubit/investment_journey_cubit.dart';
 import '../../features/investment/flow/investment_flow_shell.dart';
-import '../../features/investment/flow/investment_step.dart';
 import '../../features/investment/investment_allocation/cubit/investment_allocation_cubit.dart';
 import '../../features/investment/investment_allocation/investment_allocation_screen.dart';
 import '../../features/investment/portfolio_selection/cubit/portfolio_selection_cubit.dart';
@@ -20,18 +20,18 @@ import 'flow_transitions.dart';
 
 GoRouter createAppRouter() {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: AppRoute.home.path,
     overridePlatformDefaultLocation: true,
     routes: [
       GoRoute(
-        path: '/',
-        name: 'home',
+        path: AppRoute.home.path,
+        name: AppRoute.home.name,
         builder: (context, state) => const HomeScreen(),
         routes: [
           // Replacing the shell removes all four steps from the Back stack.
           GoRoute(
-            path: 'investment/success',
-            name: 'investmentSuccess',
+            path: AppRoute.investmentSuccess.path,
+            name: AppRoute.investmentSuccess.name,
             builder: (context, state) => const InvestmentSuccessScreen(),
           ),
           // Nesting beneath Home keeps Home on the root stack during the journey.
@@ -39,7 +39,6 @@ GoRouter createAppRouter() {
             // Both providers live until the user leaves the shell.
             pageBuilder: (context, state, child) => NoTransitionPage<void>(
               key: state.pageKey,
-              name: 'investmentFlow',
               child: MultiRepositoryProvider(
                 providers: [
                   RepositoryProvider(create: (_) => FakePortfolioRepository()),
@@ -48,7 +47,7 @@ GoRouter createAppRouter() {
                 child: BlocProvider(
                   create: (_) => InvestmentJourneyCubit(),
                   child: InvestmentFlowShell(
-                    step: InvestmentStep.fromRouteName(state.topRoute?.name),
+                    step: AppRoute.fromName(state.topRoute?.name)!,
                     child: child,
                   ),
                 ),
@@ -56,8 +55,8 @@ GoRouter createAppRouter() {
             ),
             routes: [
               GoRoute(
-                path: InvestmentStep.riskAssessment.path,
-                name: InvestmentStep.riskAssessment.name,
+                path: AppRoute.riskAssessment.path,
+                name: AppRoute.riskAssessment.name,
                 pageBuilder: (context, state) => flowPage(
                   context,
                   state,
@@ -68,8 +67,8 @@ GoRouter createAppRouter() {
                 ),
               ),
               GoRoute(
-                path: InvestmentStep.portfolioSelection.path,
-                name: InvestmentStep.portfolioSelection.name,
+                path: AppRoute.portfolioSelection.path,
+                name: AppRoute.portfolioSelection.name,
                 pageBuilder: (context, state) => flowPage(
                   context,
                   state,
@@ -87,8 +86,8 @@ GoRouter createAppRouter() {
                 ),
               ),
               GoRoute(
-                path: InvestmentStep.allocation.path,
-                name: InvestmentStep.allocation.name,
+                path: AppRoute.allocation.path,
+                name: AppRoute.allocation.name,
                 pageBuilder: (context, state) => flowPage(
                   context,
                   state,
@@ -107,8 +106,8 @@ GoRouter createAppRouter() {
                 ),
               ),
               GoRoute(
-                path: InvestmentStep.review.path,
-                name: InvestmentStep.review.name,
+                path: AppRoute.review.path,
+                name: AppRoute.review.name,
                 pageBuilder: (context, state) => flowPage(
                   context,
                   state,

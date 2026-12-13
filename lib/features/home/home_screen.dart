@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import '../investment/flow/investment_step.dart';
+import '../../app/routing/app_route.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: () =>
-                      context.goNamed(InvestmentStep.riskAssessment.name),
+                      context.goNamed(AppRoute.riskAssessment.name),
                   child: Text(l10n.startInvestmentJourney),
                 ),
               ],

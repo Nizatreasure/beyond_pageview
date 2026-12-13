@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/routing/app_route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 class InvestmentSuccessScreen extends StatelessWidget {
@@ -36,7 +37,7 @@ class InvestmentSuccessScreen extends StatelessWidget {
                   Text(l10n.successMessage, textAlign: TextAlign.center),
                   const SizedBox(height: 24),
                   FilledButton(
-                    onPressed: () => context.goNamed('home'),
+                    onPressed: () => context.goNamed(AppRoute.home.name),
                     child: Text(l10n.done),
                   ),
                 ],

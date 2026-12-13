@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/continue_button.dart';
-import '../flow/investment_step.dart';
+import '../../../app/routing/app_route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/models/portfolio.dart';
 import 'cubit/portfolio_selection_cubit.dart';
@@ -104,7 +104,7 @@ class PortfolioSelectionScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: ContinueButton(
-                  nextStep: InvestmentStep.allocation,
+                  nextStep: AppRoute.allocation,
                   onSave: choice == null
                       ? null
                       : () => context

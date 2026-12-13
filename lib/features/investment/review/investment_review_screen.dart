@@ -7,7 +7,7 @@ import 'cubit/investment_review_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_labels.dart';
-import '../flow/investment_step.dart';
+import '../../../app/routing/app_route.dart';
 import 'cubit/investment_review_cubit.dart';
 
 class InvestmentReviewScreen extends StatelessWidget {
@@ -29,8 +29,8 @@ class InvestmentReviewScreen extends StatelessWidget {
       listener: (context, _) {
         // A page can still be mounted while it slides off the screen.
         if (ModalRoute.isCurrentOf(context) == true &&
-            GoRouter.of(context).state.name == InvestmentStep.review.name) {
-          context.goNamed('investmentSuccess');
+            GoRouter.of(context).state.name == AppRoute.review.name) {
+          context.goNamed(AppRoute.investmentSuccess.name);
         }
       },
       child: Align(

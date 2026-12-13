@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/continue_button.dart';
-import '../flow/investment_step.dart';
+import '../../../app/routing/app_route.dart';
 import '../flow/models/risk_answers.dart';
 import '../flow/investment_labels.dart';
 import 'cubit/risk_assessment_cubit.dart';
@@ -116,7 +116,7 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
                   top: false,
                   minimum: const EdgeInsets.all(16),
                   child: ContinueButton(
-                    nextStep: InvestmentStep.portfolioSelection,
+                    nextStep: AppRoute.portfolioSelection,
                     onSave: assessment == null
                         ? null
                         : () => context

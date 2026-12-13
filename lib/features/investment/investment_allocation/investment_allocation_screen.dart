@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_labels.dart';
 import '../flow/continue_button.dart';
-import '../flow/investment_step.dart';
+import '../../../app/routing/app_route.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import 'cubit/investment_allocation_cubit.dart';
@@ -130,7 +130,7 @@ class InvestmentAllocationScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: ContinueButton(
-                    nextStep: InvestmentStep.review,
+                    nextStep: AppRoute.review,
                     onSave: configuration == null
                         ? null
                         : () => context

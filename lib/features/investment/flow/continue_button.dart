@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
-import 'investment_step.dart';
+import '../../../app/routing/app_route.dart';
 
 class ContinueButton extends StatefulWidget {
   const ContinueButton({
@@ -11,7 +11,7 @@ class ContinueButton extends StatefulWidget {
     super.key,
   });
 
-  final InvestmentStep nextStep;
+  final AppRoute nextStep;
   final bool Function()? onSave;
 
   @override
