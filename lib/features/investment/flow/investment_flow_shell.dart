@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../l10n/generated/app_localizations.dart';
 import '../../../app/routing/app_route.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import 'investment_journey.dart';
 
 class InvestmentFlowShell extends StatelessWidget {

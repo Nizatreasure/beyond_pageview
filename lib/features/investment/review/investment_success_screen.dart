@@ -10,7 +10,7 @@ class InvestmentSuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // The journey is finished. Done is the only way back to Home.
+    // Back must not reopen a finished journey.
     return PopScope(
       canPop: false,
       child: Scaffold(

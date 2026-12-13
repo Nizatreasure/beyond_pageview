@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:go_router/go_router.dart';
 
-import 'cubit/investment_review_state.dart';
+import '../../../app/routing/app_route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_labels.dart';
-import '../../../app/routing/app_route.dart';
+import '../flow/investment_step_layout.dart';
 import 'cubit/investment_review_cubit.dart';
+import 'cubit/investment_review_state.dart';
 
 class InvestmentReviewScreen extends StatelessWidget {
   const InvestmentReviewScreen({super.key});
@@ -33,74 +33,50 @@ class InvestmentReviewScreen extends StatelessWidget {
           context.goNamed(AppRoute.investmentSuccess.name);
         }
       },
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      Text(l10n.reviewRiskProfile, style: text.titleMedium),
-                      Text(journey.assessment!.profile.title(l10n)),
-                      const Divider(height: 32),
-                      Text(l10n.reviewPortfolio, style: text.titleMedium),
-                      Text(journey.portfolio!.id.title(l10n)),
-                      const Divider(height: 32),
-                      Text(l10n.reviewAmount, style: text.titleMedium),
-                      Text(formatPence(configuration.amountPence)),
-                      const SizedBox(height: 16),
-                      for (final (label, percent, pence) in [
-                        (l10n.sharesLabel, mix.shares, amounts.shares),
-                        (l10n.bondsLabel, mix.bonds, amounts.bonds),
-                        (l10n.cashLabel, mix.cash, amounts.cash),
-                      ])
-                        Text(
-                          l10n.reviewSplit(label, percent, formatPence(pence)),
-                        ),
-                      const Divider(height: 32),
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        value: state.confirmed,
-                        onChanged: state.canEdit
-                            ? (value) => review.confirm(value ?? false)
-                            : null,
-                        title: Text(l10n.reviewDeclaration),
-                      ),
-                      if (state.status == SubmissionStatus.failed)
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            l10n.submitFailed,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: FilledButton(
-                    onPressed: state.canSubmit ? review.submit : null,
-                    child: Text(switch (state.status) {
-                      SubmissionStatus.pending => l10n.submitting,
-                      SubmissionStatus.failed => l10n.retry,
-                      _ => l10n.submitExample,
-                    }),
-                  ),
-                ),
-              ],
-            ),
-          ),
+      child: InvestmentStepLayout(
+        bottomButton: FilledButton(
+          onPressed: state.canSubmit ? review.submit : null,
+          child: Text(switch (state.status) {
+            SubmissionStatus.pending => l10n.submitting,
+            SubmissionStatus.failed => l10n.retry,
+            _ => l10n.submitExample,
+          }),
         ),
+        children: [
+          Text(l10n.reviewRiskProfile, style: text.titleMedium),
+          Text(journey.assessment!.profile.title(l10n)),
+          const Divider(height: 32),
+          Text(l10n.reviewPortfolio, style: text.titleMedium),
+          Text(journey.portfolio!.id.title(l10n)),
+          const Divider(height: 32),
+          Text(l10n.reviewAmount, style: text.titleMedium),
+          Text(formatPence(configuration.amountPence)),
+          const SizedBox(height: 16),
+          for (final (label, percent, pence) in [
+            (l10n.sharesLabel, mix.shares, amounts.shares),
+            (l10n.bondsLabel, mix.bonds, amounts.bonds),
+            (l10n.cashLabel, mix.cash, amounts.cash),
+          ])
+            Text(l10n.reviewSplit(label, percent, formatPence(pence))),
+          const Divider(height: 32),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: state.confirmed,
+            onChanged: state.canEdit
+                ? (value) => review.confirm(value ?? false)
+                : null,
+            title: Text(l10n.reviewDeclaration),
+          ),
+          if (state.status == SubmissionStatus.failed)
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.submitFailed,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+        ],
       ),
     );
   }

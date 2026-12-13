@@ -29,6 +29,12 @@ class _BeyondPageViewAppState extends State<BeyondPageViewApp> {
       supportedLocales: const [Locale('en', 'GB')],
       theme: buildAppTheme(),
       routerConfig: _router,
+      builder: (context, child) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        excludeFromSemantics: true,
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child,
+      ),
       debugShowCheckedModeBanner: false,
     );
   }

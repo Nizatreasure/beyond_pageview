@@ -1,6 +1,5 @@
 import '../../flow/models/risk_answers.dart';
 import '../../flow/models/risk_assessment.dart';
-import '../../flow/models/risk_profile.dart';
 
 class RiskAssessmentState {
   const RiskAssessmentState({
@@ -17,22 +16,20 @@ class RiskAssessmentState {
 
   bool get requiresFundsAnswer => timeHorizon == TimeHorizon.underThreeYears;
 
-  bool get isComplete =>
-      timeHorizon != null &&
-      fluctuationComfort != null &&
-      fallReaction != null &&
-      (!requiresFundsAnswer || needsAccessToFunds != null);
+  RiskAssessment? get assessment {
+    final horizon = timeHorizon;
+    final comfort = fluctuationComfort;
+    final reaction = fallReaction;
+    if (horizon == null || comfort == null || reaction == null) return null;
 
-  RiskProfile? get profile => assessment?.profile;
-
-  RiskAssessment? get assessment => isComplete
-      ? RiskAssessment(
-          timeHorizon: timeHorizon!,
-          fluctuationComfort: fluctuationComfort!,
-          fallReaction: fallReaction!,
-          needsAccessToFunds: needsAccessToFunds,
-        )
-      : null;
+    final result = RiskAssessment(
+      timeHorizon: horizon,
+      fluctuationComfort: comfort,
+      fallReaction: reaction,
+      needsAccessToFunds: needsAccessToFunds,
+    );
+    return result.isValid ? result : null;
+  }
 
   RiskAssessmentState copyWith({
     TimeHorizon? timeHorizon,

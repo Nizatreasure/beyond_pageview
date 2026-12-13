@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../app/routing/app_route.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../flow/continue_button.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_labels.dart';
-import '../flow/continue_button.dart';
-import '../../../app/routing/app_route.dart';
-
-import '../../../l10n/generated/app_localizations.dart';
+import '../flow/investment_step_layout.dart';
 import 'cubit/investment_allocation_cubit.dart';
 import 'cubit/investment_allocation_state.dart';
 
@@ -16,8 +16,8 @@ class InvestmentAllocationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final cubit = context.read<InvestmentAllocationCubit>();
-    final state = context.watch<InvestmentAllocationCubit>().state;
+    final cubit = context.watch<InvestmentAllocationCubit>();
+    final state = cubit.state;
     final configuration = state.configuration;
     final result = configuration?.breakdown;
     final total = state.total;
@@ -26,6 +26,7 @@ class InvestmentAllocationScreen extends StatelessWidget {
     Widget percentageField(
       String label,
       String value,
+      int? percentage,
       ValueChanged<String> onChanged,
     ) {
       return Padding(
@@ -38,9 +39,7 @@ class InvestmentAllocationScreen extends StatelessWidget {
             labelText: label,
             suffixText: '%',
             errorMaxLines: 4,
-            errorText: InvestmentAllocationState.percentage(value) == null
-                ? l10n.percentageError
-                : null,
+            errorText: percentage == null ? l10n.percentageError : null,
           ),
         ),
       );
@@ -50,98 +49,72 @@ class InvestmentAllocationScreen extends StatelessWidget {
       listener: (context, draft) {
         context.read<InvestmentJourneyCubit>().saveAllocationDraft(draft);
       },
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TextFormField(
-                          initialValue: state.amount,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          onChanged: (value) => cubit.update(amount: value),
-                          decoration: InputDecoration(
-                            labelText: l10n.amountLabel,
-                            helperText: l10n.amountHint,
-                            helperMaxLines: 6,
-                            errorMaxLines: 6,
-                            errorText:
-                                state.amount.isNotEmpty &&
-                                    state.amountPence == null
-                                ? l10n.amountHint
-                                : null,
-                          ),
-                        ),
-                        percentageField(
-                          l10n.sharesLabel,
-                          state.shares,
-                          (v) => cubit.update(shares: v),
-                        ),
-                        percentageField(
-                          l10n.bondsLabel,
-                          state.bonds,
-                          (v) => cubit.update(bonds: v),
-                        ),
-                        percentageField(
-                          l10n.cashLabel,
-                          state.cash,
-                          (v) => cubit.update(cash: v),
-                        ),
-                        const SizedBox(height: 16),
-                        if (total != null) ...[
-                          Text(
-                            l10n.allocationTotal(total),
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          if (total != 100)
-                            Text(
-                              l10n.totalError,
-                              style: TextStyle(color: theme.colorScheme.error),
-                            ),
-                        ],
-                        if (result != null) ...[
-                          const Divider(height: 32),
-                          for (final (label, pence) in [
-                            (l10n.sharesLabel, result.shares),
-                            (l10n.bondsLabel, result.bonds),
-                            (l10n.cashLabel, result.cash),
-                          ])
-                            Text(
-                              l10n.allocationResult(label, formatPence(pence)),
-                            ),
-                        ],
-                        const SizedBox(height: 24),
-                        Text(l10n.simulationDisclaimer),
-                      ],
-                    ),
-                  ),
+      child: InvestmentStepLayout(
+        bottomButton: ContinueButton(
+          nextStep: AppRoute.review,
+          onSave: configuration == null
+              ? null
+              : () => context.read<InvestmentJourneyCubit>().commitAllocation(
+                  configuration,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: ContinueButton(
-                    nextStep: AppRoute.review,
-                    onSave: configuration == null
-                        ? null
-                        : () => context
-                              .read<InvestmentJourneyCubit>()
-                              .commitAllocation(configuration),
-                  ),
-                ),
-              ],
+        ),
+        children: [
+          TextFormField(
+            initialValue: state.amount,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (value) => cubit.update(amount: value),
+            decoration: InputDecoration(
+              labelText: l10n.amountLabel,
+              helperText: l10n.amountHint,
+              helperMaxLines: 6,
+              errorMaxLines: 6,
+              errorText: state.amount.isNotEmpty && state.amountPence == null
+                  ? l10n.amountHint
+                  : null,
             ),
           ),
-        ),
+          percentageField(
+            l10n.sharesLabel,
+            state.shares,
+            state.sharesPercent,
+            (v) => cubit.update(shares: v),
+          ),
+          percentageField(
+            l10n.bondsLabel,
+            state.bonds,
+            state.bondsPercent,
+            (v) => cubit.update(bonds: v),
+          ),
+          percentageField(
+            l10n.cashLabel,
+            state.cash,
+            state.cashPercent,
+            (v) => cubit.update(cash: v),
+          ),
+          const SizedBox(height: 16),
+          if (total != null) ...[
+            Text(
+              l10n.allocationTotal(total),
+              style: theme.textTheme.titleMedium,
+            ),
+            if (total != 100)
+              Text(
+                l10n.totalError,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+          ],
+          if (result != null) ...[
+            const Divider(height: 32),
+            for (final (label, pence) in [
+              (l10n.sharesLabel, result.shares),
+              (l10n.bondsLabel, result.bonds),
+              (l10n.cashLabel, result.cash),
+            ])
+              Text(l10n.allocationResult(label, formatPence(pence))),
+          ],
+          const SizedBox(height: 24),
+          Text(l10n.simulationDisclaimer),
+        ],
       ),
     );
   }
