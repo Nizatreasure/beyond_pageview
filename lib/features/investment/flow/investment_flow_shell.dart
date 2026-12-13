@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../app/routing/app_route.dart';
+import 'investment_journey.dart';
 
 class InvestmentFlowShell extends StatelessWidget {
   const InvestmentFlowShell({
@@ -17,15 +18,9 @@ class InvestmentFlowShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // Only the pages inside this shell count towards progress.
-    final titles = {
-      AppRoute.riskAssessment: l10n.riskAssessmentTitle,
-      AppRoute.portfolioSelection: l10n.portfolioSelectionTitle,
-      AppRoute.allocation: l10n.allocationTitle,
-      AppRoute.review: l10n.reviewTitle,
-    };
-    final number = titles.keys.toList().indexOf(step) + 1;
-    final progressLabel = l10n.stepProgress(number, titles.length);
+    final number = investmentJourney.stepNumber(step);
+    final total = investmentJourney.steps.length;
+    final progressLabel = l10n.stepProgress(number, total);
 
     // This shell stays mounted as steps are pushed and popped inside its child.
     // Progress follows the top named route, not the shell's URI or a counter.
@@ -43,7 +38,7 @@ class InvestmentFlowShell extends StatelessWidget {
           child: SizedBox(
             key: ValueKey(step),
             width: double.infinity,
-            child: Text(titles[step]!),
+            child: Text(step.investmentTitle(l10n)),
           ),
         ),
         surfaceTintColor: Colors.transparent,
@@ -71,7 +66,7 @@ class InvestmentFlowShell extends StatelessWidget {
                       Text(progressLabel),
                       const SizedBox(height: 8),
                       LinearProgressIndicator(
-                        value: number / titles.length,
+                        value: number / total,
                         semanticsLabel: progressLabel,
                       ),
                     ],

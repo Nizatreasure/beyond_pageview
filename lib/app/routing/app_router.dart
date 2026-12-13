@@ -1,6 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../analytics/analytics_observer.dart';
+import '../analytics/analytics_service.dart';
+import '../../features/investment/flow/investment_journey.dart';
 import 'app_route.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/investment/flow/cubit/investment_journey_cubit.dart';
@@ -22,6 +25,13 @@ GoRouter createAppRouter() {
   return GoRouter(
     initialLocation: AppRoute.home.path,
     overridePlatformDefaultLocation: true,
+    // ShellRoute also forwards its step changes to this observer.
+    observers: [
+      AnalyticsObserver(
+        analytics: AnalyticsService(),
+        journeys: const [investmentJourney],
+      ),
+    ],
     routes: [
       GoRoute(
         path: AppRoute.home.path,
