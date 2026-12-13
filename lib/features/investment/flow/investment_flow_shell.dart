@@ -28,6 +28,8 @@ class InvestmentFlowShell extends StatelessWidget {
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.pop()),
         title: Text(l10n.createPortfolio),
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
           IconButton(
             onPressed: () => context.goNamed('home'),

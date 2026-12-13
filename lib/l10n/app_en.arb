@@ -291,5 +291,29 @@
   "reviewDeclaration": "I understand this is an example. No money will be invested.",
   "@reviewDeclaration": {
     "description": "Example declaration."
+  },
+  "submitExample": "Submit example",
+  "@submitExample": {
+    "description": "Submit button."
+  },
+  "submitting": "Submitting…",
+  "@submitting": {
+    "description": "Submission in progress."
+  },
+  "submitFailed": "Could not submit. Please try again.",
+  "@submitFailed": {
+    "description": "Submission error."
+  },
+  "successTitle": "Example submitted",
+  "@successTitle": {
+    "description": "Success heading."
+  },
+  "successMessage": "No money was invested.",
+  "@successMessage": {
+    "description": "Simulation reminder."
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Return Home."
   }
 }

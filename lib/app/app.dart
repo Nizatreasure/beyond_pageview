@@ -29,6 +29,7 @@ class _BeyondPageViewAppState extends State<BeyondPageViewApp> {
       supportedLocales: const [Locale('en', 'GB')],
       theme: buildAppTheme(),
       routerConfig: _router,
+      debugShowCheckedModeBanner: false,
     );
   }
 }

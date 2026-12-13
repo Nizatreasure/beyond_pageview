@@ -46,104 +46,111 @@ class InvestmentAllocationScreen extends StatelessWidget {
       );
     }
 
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l10n.allocationTitle,
-                        style: theme.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 16),
-                      TextFormField(
-                        initialValue: state.amount,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        onChanged: (value) => cubit.update(amount: value),
-                        decoration: InputDecoration(
-                          labelText: l10n.amountLabel,
-                          helperText: l10n.amountHint,
-                          helperMaxLines: 6,
-                          errorMaxLines: 6,
-                          errorText:
-                              state.amount.isNotEmpty &&
-                                  state.amountPence == null
-                              ? l10n.amountHint
-                              : null,
-                        ),
-                      ),
-                      percentageField(
-                        l10n.sharesLabel,
-                        state.shares,
-                        (v) => cubit.update(shares: v),
-                      ),
-                      percentageField(
-                        l10n.bondsLabel,
-                        state.bonds,
-                        (v) => cubit.update(bonds: v),
-                      ),
-                      percentageField(
-                        l10n.cashLabel,
-                        state.cash,
-                        (v) => cubit.update(cash: v),
-                      ),
-                      const SizedBox(height: 16),
-                      if (total != null) ...[
+    return BlocListener<InvestmentAllocationCubit, InvestmentAllocationState>(
+      listener: (context, draft) {
+        context.read<InvestmentJourneyCubit>().saveAllocationDraft(draft);
+      },
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                         Text(
-                          l10n.allocationTotal(total),
-                          style: theme.textTheme.titleMedium,
+                          l10n.allocationTitle,
+                          style: theme.textTheme.titleLarge,
                         ),
-                        if (total != 100)
-                          Text(
-                            l10n.totalError,
-                            style: TextStyle(color: theme.colorScheme.error),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          initialValue: state.amount,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
                           ),
-                      ],
-                      if (result != null) ...[
-                        const Divider(height: 32),
-                        for (final (label, pence) in [
-                          (l10n.sharesLabel, result.shares),
-                          (l10n.bondsLabel, result.bonds),
-                          (l10n.cashLabel, result.cash),
-                        ])
-                          Text(
-                            l10n.allocationResult(label, formatPence(pence)),
+                          onChanged: (value) => cubit.update(amount: value),
+                          decoration: InputDecoration(
+                            labelText: l10n.amountLabel,
+                            helperText: l10n.amountHint,
+                            helperMaxLines: 6,
+                            errorMaxLines: 6,
+                            errorText:
+                                state.amount.isNotEmpty &&
+                                    state.amountPence == null
+                                ? l10n.amountHint
+                                : null,
                           ),
+                        ),
+                        percentageField(
+                          l10n.sharesLabel,
+                          state.shares,
+                          (v) => cubit.update(shares: v),
+                        ),
+                        percentageField(
+                          l10n.bondsLabel,
+                          state.bonds,
+                          (v) => cubit.update(bonds: v),
+                        ),
+                        percentageField(
+                          l10n.cashLabel,
+                          state.cash,
+                          (v) => cubit.update(cash: v),
+                        ),
+                        const SizedBox(height: 16),
+                        if (total != null) ...[
+                          Text(
+                            l10n.allocationTotal(total),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          if (total != 100)
+                            Text(
+                              l10n.totalError,
+                              style: TextStyle(color: theme.colorScheme.error),
+                            ),
+                        ],
+                        if (result != null) ...[
+                          const Divider(height: 32),
+                          for (final (label, pence) in [
+                            (l10n.sharesLabel, result.shares),
+                            (l10n.bondsLabel, result.bonds),
+                            (l10n.cashLabel, result.cash),
+                          ])
+                            Text(
+                              l10n.allocationResult(label, formatPence(pence)),
+                            ),
+                        ],
+                        const SizedBox(height: 24),
+                        Text(l10n.simulationDisclaimer),
                       ],
-                      const SizedBox(height: 24),
-                      Text(l10n.simulationDisclaimer),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: FilledButton(
-                  onPressed: configuration == null
-                      ? null
-                      : () {
-                          final journey = context
-                              .read<InvestmentJourneyCubit>();
-                          if (!journey.commitAllocation(configuration)) return;
-                          FocusScope.of(context).unfocus();
-                          context.pushNamed(InvestmentStep.review.name);
-                        },
-                  child: Text(l10n.continueLabel),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: FilledButton(
+                    onPressed: configuration == null
+                        ? null
+                        : () {
+                            final journey = context
+                                .read<InvestmentJourneyCubit>();
+                            if (!journey.commitAllocation(configuration)) {
+                              return;
+                            }
+                            FocusScope.of(context).unfocus();
+                            context.pushNamed(InvestmentStep.review.name);
+                          },
+                    child: Text(l10n.continueLabel),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

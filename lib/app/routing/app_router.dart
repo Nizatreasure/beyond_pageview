@@ -14,6 +14,8 @@ import '../../features/investment/risk_assessment/cubit/risk_assessment_cubit.da
 import '../../features/investment/risk_assessment/risk_assessment_screen.dart';
 import '../../features/investment/review/cubit/investment_review_cubit.dart';
 import '../../features/investment/review/investment_review_screen.dart';
+import '../../features/investment/review/data/fake_submission_repository.dart';
+import '../../features/investment/review/investment_success_screen.dart';
 import 'flow_transitions.dart';
 
 GoRouter createAppRouter() {
@@ -26,14 +28,23 @@ GoRouter createAppRouter() {
         name: 'home',
         builder: (context, state) => const HomeScreen(),
         routes: [
+          // Replacing the shell removes all four steps from the Back stack.
+          GoRoute(
+            path: 'investment/success',
+            name: 'investmentSuccess',
+            builder: (context, state) => const InvestmentSuccessScreen(),
+          ),
           // Nesting beneath Home keeps Home on the root stack during the journey.
           ShellRoute(
             // Both providers live until the user leaves the shell.
             pageBuilder: (context, state, child) => NoTransitionPage<void>(
               key: state.pageKey,
               name: 'investmentFlow',
-              child: RepositoryProvider(
-                create: (_) => FakePortfolioRepository(),
+              child: MultiRepositoryProvider(
+                providers: [
+                  RepositoryProvider(create: (_) => FakePortfolioRepository()),
+                  RepositoryProvider(create: (_) => FakeSubmissionRepository()),
+                ],
                 child: BlocProvider(
                   create: (_) => InvestmentJourneyCubit(),
                   child: InvestmentFlowShell(
@@ -86,10 +97,9 @@ GoRouter createAppRouter() {
                       final journey = context
                           .read<InvestmentJourneyCubit>()
                           .state;
-                      final saved = journey.configuration;
                       return InvestmentAllocationCubit(
-                        saved?.mix ?? journey.portfolio!.sampleMix,
-                        amountPence: saved?.amountPence,
+                        journey.portfolio!.sampleMix,
+                        draft: journey.allocationDraft,
                       );
                     },
                     child: const InvestmentAllocationScreen(),
@@ -103,7 +113,9 @@ GoRouter createAppRouter() {
                   context,
                   state,
                   child: BlocProvider(
-                    create: (_) => InvestmentReviewCubit(),
+                    create: (context) => InvestmentReviewCubit(
+                      context.read<FakeSubmissionRepository>(),
+                    ),
                     child: const InvestmentReviewScreen(),
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../investment_allocation/cubit/investment_allocation_state.dart';
 import '../models/investment_configuration.dart';
 import '../models/portfolio.dart';
 import '../models/risk_assessment.dart';
@@ -16,6 +17,7 @@ class InvestmentJourneyCubit extends Cubit<InvestmentJourneyState> {
       InvestmentJourneyState(
         assessment: assessment,
         portfolio: compatible ? portfolio : null,
+        allocationDraft: compatible ? state.allocationDraft : null,
         configuration: compatible ? state.configuration : null,
       ),
     );
@@ -27,16 +29,27 @@ class InvestmentJourneyCubit extends Cubit<InvestmentJourneyState> {
     if (assessment == null || !portfolio.supports(assessment.profile)) {
       return false;
     }
+    final samePortfolio = state.portfolio?.id == portfolio.id;
     emit(
       InvestmentJourneyState(
         assessment: assessment,
         portfolio: portfolio,
-        configuration: state.portfolio?.id == portfolio.id
-            ? state.configuration
-            : null,
+        allocationDraft: samePortfolio ? state.allocationDraft : null,
+        configuration: samePortfolio ? state.configuration : null,
       ),
     );
     return true;
+  }
+
+  // Keep unfinished text when Back removes the allocation page.
+  void saveAllocationDraft(InvestmentAllocationState draft) {
+    emit(
+      InvestmentJourneyState(
+        assessment: state.assessment,
+        portfolio: state.portfolio,
+        allocationDraft: draft,
+      ),
+    );
   }
 
   bool commitAllocation(InvestmentConfiguration configuration) {
@@ -45,6 +58,7 @@ class InvestmentJourneyCubit extends Cubit<InvestmentJourneyState> {
       InvestmentJourneyState(
         assessment: state.assessment,
         portfolio: state.portfolio,
+        allocationDraft: state.allocationDraft,
         configuration: configuration,
       ),
     );
