@@ -3,9 +3,8 @@ import '../flow/investment_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:go_router/go_router.dart';
-
 import '../flow/cubit/investment_journey_cubit.dart';
+import '../flow/continue_button.dart';
 import '../flow/investment_step.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/models/portfolio.dart';
@@ -19,6 +18,9 @@ class PortfolioSelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<PortfolioSelectionCubit>();
+    final choice = context.select(
+      (PortfolioSelectionCubit cubit) => cubit.state.selected,
+    );
 
     return Align(
       alignment: Alignment.topCenter,
@@ -101,33 +103,19 @@ class PortfolioSelectionScreen extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(16),
-                child: const _ContinueButton(),
+                child: ContinueButton(
+                  nextStep: InvestmentStep.allocation,
+                  onSave: choice == null
+                      ? null
+                      : () => context
+                            .read<InvestmentJourneyCubit>()
+                            .commitPortfolio(choice),
+                ),
               ),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ContinueButton extends StatelessWidget {
-  const _ContinueButton();
-
-  @override
-  Widget build(BuildContext context) {
-    final choice = context.watch<PortfolioSelectionCubit>().state.selected;
-    return FilledButton(
-      onPressed: choice == null
-          ? null
-          : () {
-              final journey = context.read<InvestmentJourneyCubit>();
-
-              if (!journey.commitPortfolio(choice)) return;
-
-              context.pushNamed(InvestmentStep.allocation.name);
-            },
-      child: Text(AppLocalizations.of(context).continueLabel),
     );
   }
 }

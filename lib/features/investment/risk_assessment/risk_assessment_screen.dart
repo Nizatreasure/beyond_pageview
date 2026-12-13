@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../flow/cubit/investment_journey_cubit.dart';
+import '../flow/continue_button.dart';
 import '../flow/investment_step.dart';
 import '../flow/models/risk_answers.dart';
 import '../flow/investment_labels.dart';
@@ -25,7 +25,8 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
 
     return BlocBuilder<RiskAssessmentCubit, RiskAssessmentState>(
       builder: (context, state) {
-        final profileName = state.profile?.title(l10n);
+        final assessment = state.assessment;
+        final profileName = assessment?.profile.title(l10n);
 
         return Align(
           alignment: Alignment.topCenter,
@@ -114,11 +115,13 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
                 SafeArea(
                   top: false,
                   minimum: const EdgeInsets.all(16),
-                  child: FilledButton(
-                    onPressed: state.isComplete
-                        ? () => _continue(context)
-                        : null,
-                    child: Text(l10n.continueLabel),
+                  child: ContinueButton(
+                    nextStep: InvestmentStep.portfolioSelection,
+                    onSave: assessment == null
+                        ? null
+                        : () => context
+                              .read<InvestmentJourneyCubit>()
+                              .commitAssessment(assessment),
                   ),
                 ),
               ],
@@ -127,15 +130,6 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
         );
       },
     );
-  }
-
-  void _continue(BuildContext context) {
-    final assessment = context.read<RiskAssessmentCubit>().state.assessment;
-    if (assessment == null) return;
-
-    context.read<InvestmentJourneyCubit>().commitAssessment(assessment);
-
-    context.pushNamed(InvestmentStep.portfolioSelection.name);
   }
 }
 

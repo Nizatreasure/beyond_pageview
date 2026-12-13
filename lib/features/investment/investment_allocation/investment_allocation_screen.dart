@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../flow/cubit/investment_journey_cubit.dart';
 import '../flow/investment_labels.dart';
+import '../flow/continue_button.dart';
 import '../flow/investment_step.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
@@ -129,19 +129,13 @@ class InvestmentAllocationScreen extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: FilledButton(
-                    onPressed: configuration == null
+                  child: ContinueButton(
+                    nextStep: InvestmentStep.review,
+                    onSave: configuration == null
                         ? null
-                        : () {
-                            final journey = context
-                                .read<InvestmentJourneyCubit>();
-                            if (!journey.commitAllocation(configuration)) {
-                              return;
-                            }
-                            FocusScope.of(context).unfocus();
-                            context.pushNamed(InvestmentStep.review.name);
-                          },
-                    child: Text(l10n.continueLabel),
+                        : () => context
+                              .read<InvestmentJourneyCubit>()
+                              .commitAllocation(configuration),
                   ),
                 ),
               ],
