@@ -22,17 +22,19 @@ class AnalyticsObserver extends NavigatorObserver {
     if (screen == null || screen == _lastScreen) return;
 
     final journey = _activeJourney;
-    if (journey != null && !journey.steps.contains(screen)) {
-      _endJourney(journey, screen);
-    }
+    if (journey != null && screen == journey.successRoute) {
+      _trackScreen(screen, journey);
+      _endJourney(journey, JourneyOutcome.completed);
+    } else {
+      if (journey != null && !journey.steps.contains(screen)) {
+        _endJourney(journey, JourneyOutcome.abandoned);
+      }
 
-    if (_activeJourney == null) {
-      _startJourneyIfNeeded(screen);
+      if (_activeJourney == null) {
+        _startJourneyIfNeeded(screen);
+      }
+      _trackScreen(screen, _activeJourney);
     }
-
-    // Success keeps the journey name even though the journey has ended.
-    final owner = screen == journey?.successRoute ? journey : _activeJourney;
-    _trackScreen(screen, owner);
     _lastScreen = screen;
   }
 
@@ -46,10 +48,7 @@ class AnalyticsObserver extends NavigatorObserver {
     }
   }
 
-  void _endJourney(Journey journey, AppRoute destination) {
-    final outcome = destination == journey.successRoute
-        ? JourneyOutcome.completed
-        : JourneyOutcome.abandoned;
+  void _endJourney(Journey journey, JourneyOutcome outcome) {
     final lastStep = _lastScreen ?? journey.steps.first;
     analytics.journeyEnded(
       journey.name,
