@@ -40,11 +40,6 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          l10n.riskAssessmentTitle,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 8),
                         Text(l10n.riskAssessmentDescription),
                         const SizedBox(height: 24),
                         _RiskQuestion<TimeHorizon>(

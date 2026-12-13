@@ -65,11 +65,6 @@ class InvestmentAllocationScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          l10n.allocationTitle,
-                          style: theme.textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 16),
                         TextFormField(
                           initialValue: state.amount,
                           keyboardType: const TextInputType.numberWithOptions(

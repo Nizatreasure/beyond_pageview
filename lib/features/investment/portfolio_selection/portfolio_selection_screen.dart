@@ -35,11 +35,6 @@ class PortfolioSelectionScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        l10n.portfolioSelectionTitle,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 8),
                       Text(l10n.portfolioSelectionDescription),
                       const SizedBox(height: 24),
                       BlocBuilder<

@@ -46,9 +46,7 @@ class InvestmentReviewScreen extends StatelessWidget {
                   child: ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      Text(l10n.reviewTitle, style: text.titleLarge),
-                      const SizedBox(height: 24),
-                      Text(l10n.riskAssessmentTitle, style: text.titleMedium),
+                      Text(l10n.reviewRiskProfile, style: text.titleMedium),
                       Text(journey.assessment!.profile.title(l10n)),
                       const Divider(height: 32),
                       Text(l10n.reviewPortfolio, style: text.titleMedium),

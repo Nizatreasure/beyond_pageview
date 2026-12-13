@@ -27,7 +27,20 @@ class InvestmentFlowShell extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.pop()),
-        title: Text(l10n.createPortfolio),
+        title: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          // Fade out the old title before showing the new one.
+          switchInCurve: const Interval(0.5, 1),
+          switchOutCurve: const Interval(0.5, 1),
+          // Give both titles the same width so shorter text stays in place.
+          child: SizedBox(
+            key: ValueKey(step),
+            width: double.infinity,
+            child: Text(step.title(l10n)),
+          ),
+        ),
         surfaceTintColor: Colors.transparent,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [

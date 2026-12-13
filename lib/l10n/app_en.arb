@@ -20,9 +20,9 @@
   "@startInvestmentJourney": {
     "description": "Start button label."
   },
-  "createPortfolio": "Create portfolio",
-  "@createPortfolio": {
-    "description": "Journey app bar title."
+  "reviewRiskProfile": "Your risk profile",
+  "@reviewRiskProfile": {
+    "description": "Review profile label."
   },
   "cancel": "Cancel",
   "@cancel": {
@@ -40,7 +40,7 @@
       }
     }
   },
-  "riskAssessmentTitle": "Your risk profile",
+  "riskAssessmentTitle": "Risk assessment",
   "@riskAssessmentTitle": {
     "description": "Risk step heading."
   },
@@ -137,7 +137,7 @@
   "@continueLabel": {
     "description": "Next step button."
   },
-  "portfolioSelectionTitle": "Choose a portfolio",
+  "portfolioSelectionTitle": "Portfolio selection",
   "@portfolioSelectionTitle": {
     "description": "Portfolio heading."
   },
@@ -208,7 +208,7 @@
       }
     }
   },
-  "allocationTitle": "Split your investment",
+  "allocationTitle": "Investment allocation",
   "@allocationTitle": {
     "description": "Allocation heading."
   },
@@ -261,7 +261,7 @@
       }
     }
   },
-  "reviewTitle": "Review your choices",
+  "reviewTitle": "Review and confirm",
   "@reviewTitle": {
     "description": "Review heading."
   },
