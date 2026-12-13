@@ -13,12 +13,12 @@ const investmentJourney = Journey(
   successRoute: AppRoute.investmentSuccess,
 );
 
-extension InvestmentJourneyTitle on AppRoute {
+extension InvestmentJourneyTitle on AppRoute? {
   String investmentTitle(AppLocalizations l10n) => switch (this) {
     AppRoute.riskAssessment => l10n.riskAssessmentTitle,
     AppRoute.portfolioSelection => l10n.portfolioSelectionTitle,
     AppRoute.allocation => l10n.allocationTitle,
     AppRoute.review => l10n.reviewTitle,
-    _ => throw ArgumentError('$name is not an investment step'),
+    _ => l10n.investmentJourneyTitle,
   };
 }

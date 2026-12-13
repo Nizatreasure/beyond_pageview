@@ -12,7 +12,7 @@ class InvestmentFlowShell extends StatelessWidget {
     super.key,
   });
 
-  final AppRoute step;
+  final AppRoute? step;
   final Widget child;
 
   @override
@@ -20,7 +20,6 @@ class InvestmentFlowShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final number = investmentJourney.stepNumber(step);
     final total = investmentJourney.steps.length;
-    final progressLabel = l10n.stepProgress(number, total);
 
     // This shell stays mounted as steps are pushed and popped inside its child.
     // Progress follows the top named route, not the shell's URI or a counter.
@@ -55,27 +54,41 @@ class InvestmentFlowShell extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 600),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(progressLabel),
-                      const SizedBox(height: 8),
-                      LinearProgressIndicator(
-                        value: number / total,
-                        semanticsLabel: progressLabel,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            if (number != null) _StepProgress(number: number, total: total),
             Expanded(child: ClipRect(child: child)),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StepProgress extends StatelessWidget {
+  const _StepProgress({required this.number, required this.total});
+
+  final int number;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final progressLabel = AppLocalizations.of(context)
+        .stepProgress(number, total);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(progressLabel),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(
+                value: number / total,
+                semanticsLabel: progressLabel,
+              ),
+            ],
+          ),
         ),
       ),
     );

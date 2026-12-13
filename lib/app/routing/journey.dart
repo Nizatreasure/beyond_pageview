@@ -11,11 +11,9 @@ class Journey {
   final List<AppRoute> steps;
   final AppRoute successRoute;
 
-  int stepNumber(AppRoute route) {
+  int? stepNumber(AppRoute? route) {
+    if (route == null) return null;
     final index = steps.indexOf(route);
-    if (index == -1) {
-      throw ArgumentError('${route.name} is not a step in $name');
-    }
-    return index + 1;
+    return index < 0 ? null : index + 1;
   }
 }

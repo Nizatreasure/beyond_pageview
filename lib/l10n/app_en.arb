@@ -4,6 +4,10 @@
   "@appTitle": {
     "description": "App and Home title."
   },
+  "investmentJourneyTitle": "Investment journey",
+  "@investmentJourneyTitle": {
+    "description": "Fallback title when the journey step is unknown."
+  },
   "homeHeading": "Plan your investment",
   "@homeHeading": {
     "description": "Home heading."

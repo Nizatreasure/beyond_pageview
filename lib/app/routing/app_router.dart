@@ -57,7 +57,7 @@ GoRouter createAppRouter() {
                 child: BlocProvider(
                   create: (_) => InvestmentJourneyCubit(),
                   child: InvestmentFlowShell(
-                    step: AppRoute.fromName(state.topRoute?.name)!,
+                    step: AppRoute.fromName(state.topRoute?.name),
                     child: child,
                   ),
                 ),
